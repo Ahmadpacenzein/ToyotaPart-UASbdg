@@ -9,6 +9,7 @@ import {
   INITIAL_NODES,
   RESET_CYPHER,
   type ChatMessage,
+  type GraphEdge,
   type GraphNode,
 } from './data/knowledgeGraph';
 
@@ -21,6 +22,7 @@ export default function App() {
   const [logoError, setLogoError] = useState(false);
 
   const [nodes, setNodes] = useState<GraphNode[]>(() => INITIAL_NODES.map((n) => ({ ...n })));
+  const [edges, setEdges] = useState<GraphEdge[]>(() => INITIAL_EDGES.map((e) => ({ ...e })));
   const [selectedNodeId, setSelectedNodeId] = useState<string>('n_part_04465');
   const [highlightedNodeIds, setHighlightedNodeIds] = useState<string[]>([
     'n_avanza',
@@ -94,10 +96,57 @@ export default function App() {
         cypher?: string;
         gdsBadges?: string[];
         bullets?: ChatMessage['bullets'];
+        graph?: {
+          nodes?: Array<{
+            id: string;
+            label: string;
+            type: GraphNode['type'];
+            properties?: Record<string, unknown>;
+          }>;
+          edges?: Array<{
+            id: string;
+            source: string;
+            target: string;
+            label: string;
+          }>;
+        };
       };
 
       if (!response.ok || payload.error) {
         throw new Error(payload.error || `HTTP ${response.status}`);
+      }
+
+      if (payload.graph?.nodes && payload.graph.nodes.length > 0) {
+        const total = payload.graph.nodes.length;
+        const centerX = 480;
+        const centerY = 300;
+        const radius = Math.min(220, Math.max(120, total * 24));
+        const dynamicNodes: GraphNode[] = payload.graph.nodes.map((n, idx) => {
+          const angle = (2 * Math.PI * idx) / total - Math.PI / 2;
+          const x = total === 1 ? centerX : Math.round(centerX + radius * Math.cos(angle));
+          const y = total === 1 ? centerY : Math.round(centerY + radius * Math.sin(angle));
+          const props = n.properties || {};
+          return {
+            id: n.id,
+            type: n.type || 'Komponen',
+            label: n.label,
+            kode_part: String(props.kode_part || n.id),
+            harga: props.harga ? `Rp ${Number(props.harga).toLocaleString('id-ID')}` : '-',
+            pagerank: Number(props.pagerank || 0.5),
+            komunitas: n.type || 'Komponen',
+            x,
+            y,
+            extra: props.kota ? { kota: String(props.kota) } : undefined,
+          };
+        });
+        const dynamicEdges: GraphEdge[] = (payload.graph.edges || []).map((e) => ({
+          from: e.source,
+          to: e.target,
+          label: e.label,
+          highlight: true,
+        }));
+        setNodes(dynamicNodes);
+        setEdges(dynamicEdges);
       }
 
       if (payload.focusNodeId) {
@@ -141,6 +190,8 @@ export default function App() {
   const handleResetChat = () => {
     setMessages([]);
     setHighlightedNodeIds([]);
+    setNodes(INITIAL_NODES.map((n) => ({ ...n })));
+    setEdges(INITIAL_EDGES.map((e) => ({ ...e })));
     setActiveCypher(RESET_CYPHER);
   };
 
@@ -220,7 +271,7 @@ export default function App() {
         <div className="w-[65%] h-full overflow-hidden">
           <GraphCanvas
             nodes={nodes}
-            edges={INITIAL_EDGES}
+            edges={edges}
             selectedNodeId={selectedNodeId}
             highlightedNodeIds={highlightedNodeIds}
             activeCypher={activeCypher}

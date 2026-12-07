@@ -63,6 +63,22 @@ def health_neo4j() -> dict[str, Any]:
     return {"connected": ok, "status": status}
 
 
+def _format_runnable_cypher(cypher: str, parameters: dict[str, Any]) -> str:
+    """Substitute $param placeholders with JSON literals so the displayed Cypher is runnable in Neo4j."""
+    if not cypher or not parameters:
+        return cypher
+    import json
+    import re
+
+    def _replace(match: re.Match[str]) -> str:
+        key = match.group(1)
+        if key in parameters:
+            return json.dumps(parameters[key], ensure_ascii=False)
+        return match.group(0)
+
+    return re.sub(r"\$([A-Za-z_][A-Za-z0-9_]*)", _replace, cypher)
+
+
 def _error_response(message: str, error_code: str, mode: str = "free") -> ChatResponse:
     return ChatResponse(
         success=False,
@@ -185,7 +201,7 @@ def chat_endpoint(req: ChatRequest) -> ChatResponse:
     return ChatResponse(
         success=True,
         answer=answer,
-        cypher=validated_cypher,
+        cypher=_format_runnable_cypher(validated_cypher, parameters),
         parameters=parameters,
         raw_data=raw_data,
         graph=graph_payload,

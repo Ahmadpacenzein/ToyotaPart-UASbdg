@@ -1,9 +1,16 @@
 import json
+import re
 from typing import Any
 
 from backend.config import Settings
 from backend.groq_service import GroqServiceError, call_groq_text
 from backend.prompts import ANSWER_SYSTEM_PROMPT
+
+
+def _clean_answer_text(text: str) -> str:
+    """Remove unwanted '**hasil**' markers from LLM chat output."""
+    cleaned = re.sub(r"\*{1,2}\s*hasil\s*:?\s*\*{1,2}\s*", "", text, flags=re.IGNORECASE)
+    return cleaned.strip()
 
 
 def _deterministic_fallback(raw_data: list[dict[str, Any]]) -> str:
@@ -46,6 +53,6 @@ def generate_answer(
             user_prompt=user_prompt,
             temperature=0.2,
         )
-        return answer or _deterministic_fallback(raw_data)
+        return _clean_answer_text(answer) if answer else _deterministic_fallback(raw_data)
     except GroqServiceError:
         return _deterministic_fallback(raw_data)

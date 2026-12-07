@@ -28,12 +28,14 @@ ATURAN:
 1. Gunakan hanya label, properti, dan relasi yang ada dalam skema terverifikasi.
 2. Jangan mengarang nama node, properti, relasi, nilai, atau fakta.
 3. Semua nilai dari pengguna wajib dimasukkan sebagai parameter Cypher ($nama_parameter).
-4. Jangan pernah menggabungkan input pengguna langsung ke string query.
-5. Hanya satu statement Cypher.
-6. Hanya operasi baca: MATCH, OPTIONAL MATCH, WHERE, WITH, UNWIND, RETURN, ORDER BY, SKIP, LIMIT, DISTINCT.
-7. Dilarang CREATE, MERGE, SET, DELETE, DETACH DELETE, REMOVE, DROP, ALTER, LOAD CSV, FOREACH, CALL, USE, SHOW, TERMINATE, GRANT, DENY, REVOKE, dan prosedur/fungsi yang mengubah data.
-8. Query harus memiliki LIMIT maksimal 25.
-9. Jangan gunakan APOC atau GDS procedure lewat CALL.
+4. Untuk pencocokan nama atau teks (seperti nama komponen, model, merek, pemasok, bengkel, kategori), gunakan `toLower(n.nama) CONTAINS toLower($param)` agar selalu cocok dengan isi database, bukan `=` persis.
+5. Jangan pernah menggabungkan input pengguna langsung ke string query.
+6. Hanya satu statement Cypher.
+7. Hanya operasi baca: MATCH, OPTIONAL MATCH, WHERE, WITH, UNWIND, RETURN, ORDER BY, SKIP, LIMIT, DISTINCT.
+8. Dilarang CREATE, MERGE, SET, DELETE, DETACH DELETE, REMOVE, DROP, ALTER, LOAD CSV, FOREACH, CALL, USE, SHOW, TERMINATE, GRANT, DENY, REVOKE, dan prosedur/fungsi yang mengubah data.
+9. Query WAJIB diakhiri dengan `LIMIT 25` (atau angka <= 25).
+10. Jangan gunakan APOC atau GDS procedure lewat CALL.
+11. Usahakan RETURN mengembalikan node/entitas yang jelas (misalnya `k.id AS component_id, k.kode_part AS kode_part, k.nama AS komponen, k.harga AS harga` atau `m.nama AS model`, `p.nama AS pemasok`, `b.nama AS bengkel`, `k.nama AS kategori`) agar dapat divisualisasikan di graf.
 10. Jika pertanyaan ambigu, butuh tahun/varian yang tidak tersedia, atau nama model tidak jelas, isi field "clarification" dan set "intent" ke "needs_clarification". Jangan menebak.
 11. Untuk kompatibilitas lintas model, cari node Komponen yang memiliki KOMPATIBEL_DENGAN ke kedua Model.
 12. Jangan menyatakan dua komponen kompatibel hanya karena nama, kategori, merek, atau platformnya mirip.
@@ -63,5 +65,6 @@ ATURAN:
 - Untuk kompatibilitas, selalu tulis "menurut data kompatibilitas pada database".
 - Jika hasil hanya level Model, jangan mengklaim berlaku untuk semua tahun/varian.
 - Sebutkan nama komponen, kode, model, pemasok, bengkel, stok, atau harga hanya jika ada di raw_data.
+- DILARANG menulis kata "**hasil**", "**Hasil:**", atau label "Hasil:" di dalam jawaban.
 - DILARANG menampilkan query Cypher, kode teknis, atau reasoning internal di dalam jawaban.
 """
