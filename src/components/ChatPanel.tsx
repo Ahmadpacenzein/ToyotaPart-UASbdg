@@ -1,5 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { SAMPLE_PROMPTS, type ChatMessage } from '../data/knowledgeGraph';
+import { MarkdownRenderer } from './MarkdownRenderer';
+import logoBaru from '../../Logo Baru.png';
 
 interface AttachmentFile {
   name: string;
@@ -268,14 +270,13 @@ export const ChatPanel: React.FC<ChatPanelProps> = ({
               >
                 <header className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
-                    <span
-                      className="material-symbols-outlined text-[18px] text-light-secondary dark:text-dark-secondary"
-                      aria-hidden="true"
-                    >
-                      hub
-                    </span>
+                    <img
+                      src={logoBaru}
+                      alt="Logo ToyotaPart"
+                      className="w-5 h-5 rounded object-contain shrink-0"
+                    />
                     <span className="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface">
-                      AstraParts GraphRAG
+                      ToyotaPart
                     </span>
                   </div>
                   <div className="flex items-center gap-2">
@@ -296,9 +297,7 @@ export const ChatPanel: React.FC<ChatPanelProps> = ({
                 </header>
 
                 <div className="space-y-2 text-light-on-surface dark:text-dark-on-surface">
-                  <p className="font-body text-body-md text-pretty whitespace-pre-line">
-                    {msg.content}
-                  </p>
+                  <MarkdownRenderer content={msg.content} />
 
                   {msg.bullets && msg.bullets.length > 0 && (
                     <ul className="space-y-2 pl-5 list-disc marker:text-light-primary dark:marker:text-dark-primary">

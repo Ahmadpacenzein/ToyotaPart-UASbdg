@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import logoBaru from '../Logo Baru.png';
 import { ChatPanel } from './components/ChatPanel';
 import { GraphCanvas } from './components/GraphCanvas';
 import { SchemaModal } from './components/SchemaModal';
@@ -204,9 +205,8 @@ export default function App() {
           <div className="flex items-center gap-2">
             {!logoError ? (
               <img
-                src={LOGO_URL}
+                src={logoBaru}
                 alt="Logo ToyotaPart"
-                referrerPolicy="no-referrer"
                 onError={() => setLogoError(true)}
                 className="w-9 h-9 rounded object-contain bg-light-surface border border-light-outline-variant dark:border-dark-outline-variant p-0.5 shrink-0"
               />

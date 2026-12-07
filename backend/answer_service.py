@@ -15,18 +15,18 @@ def _clean_answer_text(text: str) -> str:
 
 def _deterministic_fallback(raw_data: list[dict[str, Any]]) -> str:
     if not raw_data:
-        return "Maaf, barang atau data yang Anda cari tidak ditemukan di database."
+        return "Query berhasil dijalankan, namun data yang Anda cari tidak ditemukan di database."
     items: list[str] = []
-    for row in raw_data[:5]:
+    for row in raw_data[:10]:
         name = row.get("nama") or row.get("name") or row.get("label") or row.get("komponen")
         code = row.get("kode_part") or row.get("kode") or row.get("id")
         if name and code:
-            items.append(f"- {name} (Kode: {code})")
+            items.append(f"- **{name}** (`{code}`)")
         elif name:
-            items.append(f"- {name}")
+            items.append(f"- **{name}**")
         else:
-            items.append(f"- {json.dumps(row, ensure_ascii=False)}")
-    return "Barang ditemukan di database:\n" + "\n".join(items)
+            items.append(f"- `{json.dumps(row, ensure_ascii=False)}`")
+    return "Data ditemukan di database:\n\n" + "\n".join(items)
 
 
 def generate_answer(
