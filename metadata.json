@@ -1,0 +1,6 @@
+{
+  "name": "ToyotaPart — Sparepart GraphRAG",
+  "description": "Aplikasi GraphRAG interaktif berbasis Neo4j & GDS untuk penelusuran kompatibilitas suku cadang, rantai pemasok, dan bengkel rekanan Astra Toyota.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

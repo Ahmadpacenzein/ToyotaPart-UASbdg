@@ -1,0 +1,1040 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ToyotaPart — Sparepart GraphRAG</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="0ca47e99357363a5===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-crimson': '#DC2626',
+        'brand-cobalt': '#2563EB',
+        'node-perusahaan': '#1E293B',
+        'node-merek': '#DC2626',
+        'node-model': '#2563EB',
+        'node-varian': '#0891B2',
+        'node-komponen': '#EA580C',
+        'node-kategori': '#7C3AED',
+        'node-pemasok': '#059669',
+        'node-bengkel': '#D97706',
+        'success': '#059669',
+        'warning': '#D97706',
+        'light-primary': '#2563EB',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EFF6FF',
+        'light-on-primary-container': '#1E40AF',
+        'light-secondary': '#DC2626',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FEF2F2',
+        'light-on-secondary-container': '#991B1B',
+        'light-tertiary': '#0891B2',
+        'light-on-tertiary': '#1E1E1E',
+        'light-error': '#DC2626',
+        'light-on-error': '#FFFFFF',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0F172A',
+        'light-surface': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#F1F5F9',
+        'light-surface-container-high': '#E2E8F0',
+        'light-on-surface': '#0F172A',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#E2E8F0',
+        'dark-primary': '#60A5FA',
+        'dark-on-primary': '#0F172A',
+        'dark-primary-container': '#1E3A8A',
+        'dark-on-primary-container': '#DBEAFE',
+        'dark-secondary': '#F87171',
+        'dark-on-secondary': '#450A0A',
+        'dark-secondary-container': '#7F1D1D',
+        'dark-on-secondary-container': '#FEE2E2',
+        'dark-tertiary': '#22D3EE',
+        'dark-on-tertiary': '#083344',
+        'dark-error': '#F87171',
+        'dark-on-error': '#450A0A',
+        'dark-background': '#0B1120',
+        'dark-on-background': '#F8FAFC',
+        'dark-surface': '#0F172A',
+        'dark-surface-container-lowest': '#090E1A',
+        'dark-surface-container-low': '#0F172A',
+        'dark-surface-container': '#1E293B',
+        'dark-surface-container-high': '#334155',
+        'dark-on-surface': '#F8FAFC',
+        'dark-on-surface-variant': '#94A3B8',
+        'dark-outline': '#64748B',
+        'dark-outline-variant': '#334155',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+      },
+      fontFamily: {
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .dot-grid-light {
+      background-color: #F8FAFC;
+      background-image: radial-gradient(#CBD5E1 1.25px, transparent 1.25px);
+      background-size: 20px 20px;
+    }
+    .dark .dot-grid-light {
+      background-color: #0B1120;
+      background-image: radial-gradient(#334155 1.25px, transparent 1.25px);
+      background-size: 20px 20px;
+    }
+    .graph-node {
+      cursor: pointer;
+      transition: opacity 150ms ease-out, transform 150ms ease-out;
+    }
+    .graph-node:hover .node-halo {
+      opacity: 0.35;
+    }
+    .chat-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .chat-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .chat-scroll::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+    .dark .chat-scroll::-webkit-scrollbar-thumb {
+      background: #334155;
+    }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased selection:bg-light-primary-container selection:text-light-on-primary-container">
+
+  <!-- Root App Shell -->
+  <div class="min-h-screen flex flex-col bg-light-background dark:bg-dark-background">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-30 h-14 border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface px-lg flex items-center justify-between gap-md shrink-0">
+      <!-- Brand Logo & Engine Status Badge -->
+      <div class="flex items-center gap-md min-w-0">
+        <div class="flex items-center gap-sm">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBQ98krE6bulr6KJ_y9Pi8mzSrvetUqkroC2ZPvE8QThAFx04IedqW8ZW7awS0Iyzf3JG8z2MJBbyKFr7sKAHB1AR8oe5Wfw-Wg6OSku1Mlyhpv4tN-elb9Klh2z96tiegOnuc_eSVJSslTx4EM0WmILTvWPXZNnPk1cWjM9FeMBl4wyG5u6VWX4ALX3du8S-n2gTYS7CKYEniamVP2GzAhTs76nxz3u6WN6oiUxakFvJiscSRaqwbEtTk" alt="Logo ToyotaPart" class="w-9 h-9 rounded object-contain bg-light-surface border border-light-outline-variant dark:border-dark-outline-variant p-0.5 shrink-0" data-stitch-original-src="75671a6852012c3c===../../uploads/toyota-car-and-gear-emblem-d8005c.png">
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface leading-tight">ToyotaPart</span>
+          </div>
+        </div>
+
+        <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="hidden sm:inline-flex items-center gap-xs px-sm py-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0">
+          <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Neo4j + GDS GraphRAG</span>
+        </span>
+      </div>
+
+      <!-- Global Header Actions -->
+      <div class="flex items-center gap-sm shrink-0">
+        <button id="btn-open-schema" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-xs px-md py-sm rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[16px] text-light-primary dark:text-dark-primary" aria-hidden="true">schema</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Skema Graf &amp; Properti</span>
+        </button>
+
+        <button id="btn-theme-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle Light/Dark Mode" title="Ubah Mode Terang / Gelap" class="inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">
+          <span id="theme-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">dark_mode</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Split-Screen Dashboard (55% Left Graph / 45% Right Chat) -->
+    <main class="flex-1 grid grid-cols-1 lg:grid-cols-[55fr_45fr] min-h-[760px]">
+
+      <!-- LEFT PANEL (55%): Interactive Knowledge Graph Visualizer -->
+      <section aria-label="Visualisasi Subgraf dan Evidence" class="flex flex-col border-b lg:border-b-0 lg:border-r border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface min-w-0">
+
+        <!-- Left Panel Header & Node Filter Pills -->
+        <div class="px-lg py-md border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface flex flex-col gap-sm shrink-0">
+          <div class="flex items-center justify-between gap-sm">
+            <div class="flex items-center gap-sm">
+              <span class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary" aria-hidden="true">hub</span>
+              <h1 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Visualisasi Subgraf &amp; Evidence</h1>
+            </div>
+            <span data-design-text-token="mono-sm" id="graph-stats-pill" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">12 Node · 13 Relasi</span>
+          </div>
+
+          <!-- Interactive Filter Pills for 8 Node Types -->
+          <div id="node-filter-bar" class="flex flex-wrap items-center gap-xs" role="group" aria-label="Filter Tipe Node">
+            <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" data-filter-type="Perusahaan" aria-pressed="true" type="button" class="filter-pill inline-flex items-center gap-xs px-sm py-xs rounded-full border border-light-primary dark:border-dark-primary bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container transition-colors duration-state-change">
+              <span class="w-2 h-2 rounded-full bg-node-perusahaan" aria-hidden="true"></span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Perusahaan</span>
+            </button>
+            <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" data-filter-type="Merek" aria-pressed="true" type="button" class="filter-pill inline-flex items-center gap-xs px-sm py-xs rounded-full border border-light-primary dark:border-dark-primary bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container transition-colors duration-state-change">
+              <span class="w-2 h-2 rounded-full bg-node-merek" aria-hidden="true"></span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Merek</span>
+            </button>
+            <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" data-filter-type="Model" aria-pressed="true" type="button" class="filter-pill inline-flex items-center gap-xs px-sm py-xs rounded-full border border-light-primary dark:border-dark-primary bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container transition-colors duration-state-change">
+              <span class="w-2 h-2 rounded-full bg-node-model" aria-hidden="true"></span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Model</span>
+            </button>
+            <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" data-filter-type="Varian" aria-pressed="true" type="button" class="filter-pill inline-flex items-center gap-xs px-sm py-xs rounded-full border border-light-primary dark:border-dark-primary bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container transition-colors duration-state-change">
+              <span class="w-2 h-2 rounded-full bg-node-varian" aria-hidden="true"></span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Varian</span>
+            </button>
+            <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" data-filter-type="Komponen" aria-pressed="true" type="button" class="filter-pill inline-flex items-center gap-xs px-sm py-xs rounded-full border border-light-primary dark:border-dark-primary bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container transition-colors duration-state-change">
+              <span class="w-2 h-2 rounded-full bg-node-komponen" aria-hidden="true"></span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Komponen</span>
+            </button>
+            <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" data-filter-type="Kategori" aria-pressed="true" type="button" class="filter-pill inline-flex items-center gap-xs px-sm py-xs rounded-full border border-light-primary dark:border-dark-primary bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container transition-colors duration-state-change">
+              <span class="w-2 h-2 rounded-full bg-node-kategori" aria-hidden="true"></span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Kategori</span>
+            </button>
+            <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" data-filter-type="Pemasok" aria-pressed="true" type="button" class="filter-pill inline-flex items-center gap-xs px-sm py-xs rounded-full border border-light-primary dark:border-dark-primary bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container transition-colors duration-state-change">
+              <span class="w-2 h-2 rounded-full bg-node-pemasok" aria-hidden="true"></span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Pemasok</span>
+            </button>
+            <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" data-filter-type="Bengkel" aria-pressed="true" type="button" class="filter-pill inline-flex items-center gap-xs px-sm py-xs rounded-full border border-light-primary dark:border-dark-primary bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container transition-colors duration-state-change">
+              <span class="w-2 h-2 rounded-full bg-node-bengkel" aria-hidden="true"></span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Bengkel</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Graph Canvas Area with Dot-Grid Background -->
+        <div id="graph-canvas-wrapper" class="relative flex-1 dot-grid-light overflow-hidden min-h-[540px]">
+
+          <!-- Floating Top-Right Interactive Graph Controls -->
+          <div class="absolute top-lg right-lg z-20 flex items-center gap-xs p-xs rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface shadow-sm">
+            <button id="btn-zoom-in" type="button" aria-label="Zoom In" title="Zoom In" class="inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">zoom_in</span>
+            </button>
+            <button id="btn-zoom-out" type="button" aria-label="Zoom Out" title="Zoom Out" class="inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">zoom_out</span>
+            </button>
+            <button id="btn-fit-screen" type="button" aria-label="Fit to Screen" title="Fit to Screen" class="inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">fit_screen</span>
+            </button>
+            <span class="w-px h-5 bg-light-outline-variant dark:bg-dark-outline-variant mx-xs" aria-hidden="true"></span>
+            <button id="btn-toggle-edges" type="button" aria-pressed="true" title="Toggle Edge Labels" class="inline-flex items-center gap-xs px-sm py-xs rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">label</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Edge Labels</span>
+            </button>
+            <button id="btn-toggle-gds" type="button" aria-pressed="false" title="Highlight PageRank &amp; Community Clusters" class="inline-flex items-center gap-xs px-sm py-xs rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">analytics</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">GDS Metrics</span>
+            </button>
+          </div>
+
+          <!-- Interactive SVG Knowledge Graph -->
+          <svg id="kg-svg" class="w-full h-full select-none" viewBox="0 0 820 580" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Graf Pengetahuan Suku Cadang Astra Toyota">
+            <defs>
+              <marker id="arrow-default" viewBox="0 0 10 10" refX="26" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#94A3B8"></path>
+              </marker>
+              <marker id="arrow-active" viewBox="0 0 10 10" refX="26" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"></path>
+              </marker>
+              <marker id="arrow-crimson" viewBox="0 0 10 10" refX="26" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"></path>
+              </marker>
+            </defs>
+
+            <g id="kg-viewport" transform="translate(0, 0) scale(1)">
+              <!-- Edges Layer -->
+              <g id="kg-edges"></g>
+              <!-- Edge Labels Layer -->
+              <g id="kg-edge-labels"></g>
+              <!-- Nodes Layer -->
+              <g id="kg-nodes"></g>
+            </g>
+          </svg>
+
+          <!-- Floating Bottom-Left Legend Card -->
+          <aside data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" aria-label="Legenda Tipe Node" class="absolute bottom-lg left-lg z-20 rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface shadow-sm p-md max-w-[260px]">
+            <div class="flex items-center justify-between gap-sm pb-xs mb-sm border-b border-light-outline-variant dark:border-dark-outline-variant">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Legenda Entitas</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">8 Label</span>
+            </div>
+            <div class="grid grid-cols-2 gap-x-md gap-y-xs">
+              <div class="flex items-center gap-xs">
+                <span class="w-2.5 h-2.5 rounded-full bg-node-perusahaan shrink-0" aria-hidden="true"></span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Perusahaan</span>
+              </div>
+              <div class="flex items-center gap-xs">
+                <span class="w-2.5 h-2.5 rounded-full bg-node-merek shrink-0" aria-hidden="true"></span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Merek</span>
+              </div>
+              <div class="flex items-center gap-xs">
+                <span class="w-2.5 h-2.5 rounded-full bg-node-model shrink-0" aria-hidden="true"></span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Model</span>
+              </div>
+              <div class="flex items-center gap-xs">
+                <span class="w-2.5 h-2.5 rounded-full bg-node-varian shrink-0" aria-hidden="true"></span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Varian</span>
+              </div>
+              <div class="flex items-center gap-xs">
+                <span class="w-2.5 h-2.5 rounded-full bg-node-komponen shrink-0" aria-hidden="true"></span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Komponen</span>
+              </div>
+              <div class="flex items-center gap-xs">
+                <span class="w-2.5 h-2.5 rounded-full bg-node-kategori shrink-0" aria-hidden="true"></span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Kategori</span>
+              </div>
+              <div class="flex items-center gap-xs">
+                <span class="w-2.5 h-2.5 rounded-full bg-node-pemasok shrink-0" aria-hidden="true"></span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Pemasok</span>
+              </div>
+              <div class="flex items-center gap-xs">
+                <span class="w-2.5 h-2.5 rounded-full bg-node-bengkel shrink-0" aria-hidden="true"></span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Bengkel</span>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Floating Bottom-Right Interactive Node Inspector Card -->
+          <aside id="node-inspector-card" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" aria-label="Inspektor Properti Node" class="absolute bottom-lg right-lg z-20 w-72 rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface shadow-sm p-md">
+            <header class="flex items-center justify-between gap-sm pb-sm mb-sm border-b border-light-outline-variant dark:border-dark-outline-variant">
+              <div class="flex items-center gap-xs min-w-0">
+                <span id="inspector-dot" class="w-2.5 h-2.5 rounded-full bg-node-komponen shrink-0" aria-hidden="true"></span>
+                <h2 data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface">Node Inspector</h2>
+              </div>
+              <span id="inspector-type" data-design-text-token="mono-sm" class="font-mono text-mono-sm px-xs py-xs rounded-sm bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant">Komponen</span>
+            </header>
+
+            <div class="space-y-xs">
+              <div class="flex items-start justify-between gap-sm">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0">id</span>
+                <span id="insp-id" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface text-right">n_part_04465</span>
+              </div>
+              <div class="flex items-start justify-between gap-sm">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0">kode_part</span>
+                <span id="insp-kode" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary dark:text-dark-primary text-right">04465-BZ010</span>
+              </div>
+              <div class="flex items-start justify-between gap-sm">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0">nama</span>
+                <span id="insp-nama" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface text-right">Kampas Rem Depan</span>
+              </div>
+              <div class="flex items-start justify-between gap-sm">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0">harga</span>
+                <span id="insp-harga" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums text-right">Rp 485.000</span>
+              </div>
+              <div class="pt-xs mt-xs border-t border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-sm">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">pagerank</span>
+                <span id="insp-pagerank" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary tabular-nums">0.842</span>
+              </div>
+              <div class="flex items-center justify-between gap-sm">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">komunitas</span>
+                <span id="insp-komunitas" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">Cluster #04 (Braking)</span>
+              </div>
+            </div>
+          </aside>
+
+        </div>
+
+        <!-- Bottom Cypher Query Bar forming the current Subgraph -->
+        <div class="px-lg py-sm border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container flex items-start justify-between gap-md shrink-0">
+          <div class="flex items-start gap-sm min-w-0 flex-1">
+            <span class="material-symbols-outlined text-[16px] text-light-primary dark:text-dark-primary mt-0.5 shrink-0" aria-hidden="true">terminal</span>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-sm mb-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Cypher Pembentuk Graf</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-xs py-0.5 rounded-sm bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container">Active Subgraph</span>
+              </div>
+              <pre id="graph-cypher-code" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface overflow-x-auto whitespace-pre-wrap leading-relaxed">MATCH (m:Model {nama: &#34;Avanza&#34;})-[:MEMILIKI_VARIAN]-&gt;(v:Varian {nama: &#34;1.5 G CVT&#34;})-[:MEMAKAI_KOMPONEN]-&gt;(k:Komponen)-[:DIPASOK_OLEH]-&gt;(p:Pemasok)
+OPTIONAL MATCH (k)-[:KOMPATIBEL_DENGAN]-&gt;(alt:Komponen) RETURN m, v, k, alt, p;</pre>
+            </div>
+          </div>
+          <button id="btn-copy-cypher" type="button" title="Salin Cypher Query" aria-label="Salin Cypher Query" class="inline-flex items-center gap-xs px-sm py-xs rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface shrink-0 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">content_copy</span>
+            <span id="copy-cypher-label" data-design-text-token="label-sm" class="font-label text-label-sm">Salin</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- RIGHT PANEL (45%): GraphRAG Conversational AI Chat -->
+      <section aria-label="Asisten Tanya Jawab Sparepart dan Kompatibilitas" class="flex flex-col bg-light-surface-container-low dark:bg-dark-background min-w-0">
+
+        <!-- Chat Header -->
+        <div class="px-lg py-md border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface flex items-center justify-between gap-sm shrink-0">
+          <div class="flex items-center gap-sm min-w-0">
+            <span class="material-symbols-outlined text-[18px] text-light-secondary dark:text-dark-secondary shrink-0" aria-hidden="true">smart_toy</span>
+            <h2 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface truncate">Asisten Tanya Jawab Sparepart &amp; Kompatibilitas</h2>
+          </div>
+          <button id="btn-reset-chat" data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" type="button" class="inline-flex items-center justify-center gap-xs px-sm py-xs rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">restart_alt</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Reset Chat</span>
+          </button>
+        </div>
+
+        <!-- Scrollable Chat Conversation Area -->
+        <div id="chat-messages" class="flex-1 overflow-y-auto chat-scroll p-lg space-y-lg">
+
+          <!-- Welcoming Hero State -->
+          <div id="chat-hero" class="rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface p-lg flex flex-col gap-md">
+            <div class="flex items-start gap-md">
+              <div class="w-10 h-10 rounded-md bg-light-primary-container dark:bg-dark-primary-container flex items-center justify-center shrink-0" aria-hidden="true">
+                <span class="material-symbols-outlined text-[22px] text-light-primary dark:text-dark-primary">settings_suggest</span>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface flex items-center gap-xs">
+                  <span>Selamat Datang</span>
+                  <span class="material-symbols-outlined text-[20px] text-light-primary dark:text-dark-primary" aria-hidden="true">waving_hand</span>
+                </h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+                  Tanyakan kompatibilitas suku cadang, rantai pemasok, atau bengkel rekanan Astra/Toyota.
+                </p>
+              </div>
+            </div>
+
+            <!-- Interactive Clickable Sample Prompt Chips -->
+            <div class="flex flex-wrap gap-sm">
+              <button data-component-id="chip-suggestion" data-component-type="chip" data-component-variant="suggestion" data-prompt="Cek kompatibilitas kampas rem Avanza 1.5 G CVT" type="button" class="sample-prompt-chip inline-flex items-center gap-xs px-md py-xs rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface hover:border-light-primary dark:hover:border-dark-primary hover:bg-light-primary-container dark:hover:bg-dark-primary-container transition-colors duration-state-change text-left">
+                <span class="material-symbols-outlined text-[15px] text-light-primary dark:text-dark-primary shrink-0" aria-hidden="true">auto_awesome</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm">Cek kompatibilitas kampas rem Avanza 1.5 G CVT</span>
+              </button>
+
+              <button data-component-id="chip-suggestion" data-component-type="chip" data-component-variant="suggestion" data-prompt="Pemasok utama komponen mesin Toyota di Jakarta" type="button" class="sample-prompt-chip inline-flex items-center gap-xs px-md py-xs rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface hover:border-light-primary dark:hover:border-dark-primary hover:bg-light-primary-container dark:hover:bg-dark-primary-container transition-colors duration-state-change text-left">
+                <span class="material-symbols-outlined text-[15px] text-light-primary dark:text-dark-primary shrink-0" aria-hidden="true">local_shipping</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm">Pemasok utama komponen mesin Toyota di Jakarta</span>
+              </button>
+
+              <button data-component-id="chip-suggestion" data-component-type="chip" data-component-variant="suggestion" data-prompt="Analisis PageRank komponen paling kritis" type="button" class="sample-prompt-chip inline-flex items-center gap-xs px-md py-xs rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface hover:border-light-primary dark:hover:border-dark-primary hover:bg-light-primary-container dark:hover:bg-dark-primary-container transition-colors duration-state-change text-left">
+                <span class="material-symbols-outlined text-[15px] text-light-secondary dark:text-dark-secondary shrink-0" aria-hidden="true">monitoring</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm">Analisis PageRank komponen paling kritis</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Active Sample Chat Bubble Exchange -->
+          <div id="chat-thread" class="space-y-lg">
+
+            <!-- User Question Bubble -->
+            <div class="flex justify-end">
+              <div class="max-w-[85%] rounded-md bg-light-primary dark:bg-dark-primary-container text-light-on-primary dark:text-dark-on-primary-container px-lg py-md shadow-sm">
+                <p data-design-text-token="body-md" class="font-body text-body-md">
+                  Cek kompatibilitas kampas rem depan Avanza 1.5 G CVT beserta pemasok dan estimasi harganya.
+                </p>
+              </div>
+            </div>
+
+            <!-- AI GraphRAG Response Bubble -->
+            <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface p-lg space-y-md">
+              <header class="flex items-center justify-between gap-sm">
+                <div class="flex items-center gap-sm">
+                  <span class="material-symbols-outlined text-[18px] text-light-secondary dark:text-dark-secondary" aria-hidden="true">hub</span>
+                  <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface">AstraParts GraphRAG</span>
+                </div>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">3-hop Subgraph</span>
+              </header>
+
+              <div class="space-y-sm text-light-on-surface dark:text-dark-on-surface">
+                <p data-design-text-token="body-md" class="font-body text-body-md text-pretty">
+                  Berdasarkan penelusuran graf pengetahuan untuk varian <strong>Toyota Avanza 1.5 G CVT</strong>, komponen pengereman depan utama dan alternatif kompatibelnya adalah:
+                </p>
+
+                <ul class="space-y-sm pl-lg list-disc marker:text-light-primary dark:marker:text-dark-primary">
+                  <li data-design-text-token="body-sm" class="font-body text-body-sm">
+                    <strong>OEM Genuine:</strong> Kampas Rem Depan
+                    <span class="font-mono text-mono-sm px-xs py-0.5 rounded-sm bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container">04465-BZ010</span>
+                    — Estimasi <span class="font-mono text-mono-sm tabular-nums font-semibold">Rp 485.000</span>
+                    <span class="text-light-on-surface-variant dark:text-dark-on-surface-variant">(PageRank: 0.842)</span>
+                  </li>
+                  <li data-design-text-token="body-sm" class="font-body text-body-sm">
+                    <strong>Kompatibel Aftermarket:</strong> Akebono Brake Pad
+                    <span class="font-mono text-mono-sm px-xs py-0.5 rounded-sm bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface">AN-804WK</span>
+                    — Estimasi <span class="font-mono text-mono-sm tabular-nums font-semibold">Rp 365.000</span>
+                    <span class="text-light-on-surface-variant dark:text-dark-on-surface-variant">(Cross-fit: Veloz 1.5 Q CVT)</span>
+                  </li>
+                  <li data-design-text-token="body-sm" class="font-body text-body-sm">
+                    <strong>Rantai Pemasok &amp; Bengkel:</strong> Dipasok oleh <strong>PT Akebono Brake Astra</strong> dan tersedia di jaringan <strong>Auto2000 Sudirman</strong>.
+                  </li>
+                </ul>
+              </div>
+
+              <!-- Collapsible Cypher Query & GDS Evidence Accordion -->
+              <details data-component-id="accordion-single" data-component-type="accordion" data-component-variant="single" class="group rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container overflow-hidden">
+                <summary class="flex items-center justify-between gap-sm px-md py-sm cursor-pointer select-none list-none hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
+                  <span class="flex items-center gap-xs">
+                    <span class="material-symbols-outlined text-[16px] text-light-primary dark:text-dark-primary" aria-hidden="true">terminal</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Cypher Query &amp; GDS Evidence</span>
+                  </span>
+                  <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant dark:text-dark-on-surface-variant transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+                </summary>
+                <div class="px-md py-sm border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface-container-lowest space-y-sm">
+                  <pre data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface overflow-x-auto leading-relaxed">MATCH (m:Model {nama: &#34;Avanza&#34;})-[:MEMILIKI_VARIAN]-&gt;(v:Varian {nama: &#34;1.5 G CVT&#34;})
+MATCH (v)-[:MEMAKAI_KOMPONEN]-&gt;(k:Komponen)-[:DIPASOK_OLEH]-&gt;(p:Pemasok)
+OPTIONAL MATCH (k)-[:KOMPATIBEL_DENGAN]-&gt;(alt:Komponen)
+RETURN k.kode_part, k.harga, k.pagerank, alt.kode_part, p.nama;</pre>
+                  <div class="flex flex-wrap items-center gap-xs pt-xs border-t border-light-outline-variant dark:border-dark-outline-variant">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-xs py-0.5 rounded-sm bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container">PageRank: 0.842</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-xs py-0.5 rounded-sm bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container">Louvain: Cluster #04</span>
+                  </div>
+                </div>
+              </details>
+            </article>
+
+          </div>
+        </div>
+
+        <!-- Fixed Bottom Chat Input Bar -->
+        <div class="p-lg border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface shrink-0">
+          <form id="chat-form" class="flex items-center gap-sm rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container px-md py-xs focus-within:border-light-primary dark:focus-within:border-dark-primary focus-within:ring-2 focus-within:ring-light-primary-container dark:focus-within:ring-dark-primary-container transition-colors duration-state-change">
+            <button type="button" aria-label="Lampirkan dokumen atau foto part" title="Lampirkan file" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high transition-colors duration-state-change shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">attach_file</span>
+            </button>
+            <button type="button" aria-label="Input suara" title="Input suara" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high transition-colors duration-state-change shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">mic</span>
+            </button>
+            <input id="chat-input" type="text" placeholder="Tanyakan tentang sparepart, model mobil, atau pemasok..." class="flex-1 bg-transparent border-none focus:ring-0 font-body text-body-sm text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant py-xs">
+            <button id="btn-send-chat" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" aria-label="Kirim pertanyaan" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">send</span>
+            </button>
+          </form>
+        </div>
+
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal: Skema Graf & Properti -->
+  <div id="schema-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-lg bg-light-on-surface/50 dark:bg-dark-surface-container-lowest/75" role="dialog" aria-modal="true" aria-labelledby="schema-modal-title">
+    <div class="w-full max-w-2xl rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface shadow-lg overflow-hidden">
+      <header class="px-xl py-md border-b border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-sm">
+        <div class="flex items-center gap-sm">
+          <span class="material-symbols-outlined text-[20px] text-light-primary dark:text-dark-primary" aria-hidden="true">schema</span>
+          <h2 id="schema-modal-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Skema Graf &amp; Properti Neo4j</h2>
+        </div>
+        <button id="btn-close-schema" type="button" aria-label="Tutup modal skema" class="inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </header>
+      <div class="p-xl space-y-lg max-h-[75vh] overflow-y-auto">
+        <div>
+          <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface mb-sm">Tipe Node &amp; Properti Utama</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-sm">
+            <div class="p-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container">
+              <div class="flex items-center gap-xs mb-xs">
+                <span class="w-2.5 h-2.5 rounded-full bg-node-komponen" aria-hidden="true"></span>
+                <span class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface">:Komponen</span>
+              </div>
+              <p class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">id, kode_part, nama, harga, pagerank, komunitas</p>
+            </div>
+            <div class="p-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container">
+              <div class="flex items-center gap-xs mb-xs">
+                <span class="w-2.5 h-2.5 rounded-full bg-node-varian" aria-hidden="true"></span>
+                <span class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface">:Varian &amp; :Model</span>
+              </div>
+              <p class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">id, nama, tahun_produksi, kode_mesin</p>
+            </div>
+            <div class="p-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container">
+              <div class="flex items-center gap-xs mb-xs">
+                <span class="w-2.5 h-2.5 rounded-full bg-node-pemasok" aria-hidden="true"></span>
+                <span class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface">:Pemasok &amp; :Bengkel</span>
+              </div>
+              <p class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">id, nama, kota, tier, rating_sla</p>
+            </div>
+            <div class="p-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container">
+              <div class="flex items-center gap-xs mb-xs">
+                <span class="w-2.5 h-2.5 rounded-full bg-node-merek" aria-hidden="true"></span>
+                <span class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface">:Perusahaan, :Merek, :Kategori</span>
+              </div>
+              <p class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">id, nama, grup_astra, deskripsi</p>
+            </div>
+          </div>
+        </div>
+        <div>
+          <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface mb-sm">Relasi Graf Pengetahuan</h3>
+          <div class="flex flex-wrap gap-xs">
+            <span class="font-mono text-mono-sm px-sm py-xs rounded-sm bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface">MEMILIKI_MEREK</span>
+            <span class="font-mono text-mono-sm px-sm py-xs rounded-sm bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface">MEMPRODUKSI</span>
+            <span class="font-mono text-mono-sm px-sm py-xs rounded-sm bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface">MEMILIKI_VARIAN</span>
+            <span class="font-mono text-mono-sm px-sm py-xs rounded-sm bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface">MEMAKAI_KOMPONEN</span>
+            <span class="font-mono text-mono-sm px-sm py-xs rounded-sm bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container">KOMPATIBEL_DENGAN</span>
+            <span class="font-mono text-mono-sm px-sm py-xs rounded-sm bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface">DIPASOK_OLEH</span>
+            <span class="font-mono text-mono-sm px-sm py-xs rounded-sm bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface">TERMASUK_DALAM</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Graph, Chat & Theme Script -->
+  <script>
+    (function () {
+      const TYPE_COLORS = {
+        Perusahaan: '#1E293B',
+        Merek: '#DC2626',
+        Model: '#2563EB',
+        Varian: '#0891B2',
+        Komponen: '#EA580C',
+        Kategori: '#7C3AED',
+        Pemasok: '#059669',
+        Bengkel: '#D97706'
+      };
+
+      const NODES = [
+        { id: 'n_astra', type: 'Perusahaan', label: 'PT Astra International', kode_part: 'ORG-ASTRA-01', harga: '-', pagerank: 0.915, komunitas: 'Cluster #01 (Holdings)', x: 110, y: 120 },
+        { id: 'n_toyota', type: 'Merek', label: 'Toyota', kode_part: 'BRD-TYT-01', harga: '-', pagerank: 0.892, komunitas: 'Cluster #01 (Holdings)', x: 270, y: 120 },
+        { id: 'n_avanza', type: 'Model', label: 'Avanza', kode_part: 'MDL-AVZ-G3', harga: '-', pagerank: 0.780, komunitas: 'Cluster #02 (MPV)', x: 430, y: 120 },
+        { id: 'n_veloz', type: 'Model', label: 'Veloz', kode_part: 'MDL-VLZ-G1', harga: '-', pagerank: 0.654, komunitas: 'Cluster #02 (MPV)', x: 270, y: 240 },
+        { id: 'n_var_g', type: 'Varian', label: '1.5 G CVT', kode_part: 'VAR-AVZ-15G', harga: '-', pagerank: 0.741, komunitas: 'Cluster #02 (MPV)', x: 590, y: 120 },
+        { id: 'n_var_q', type: 'Varian', label: '1.5 Q CVT', kode_part: 'VAR-VLZ-15Q', harga: '-', pagerank: 0.620, komunitas: 'Cluster #02 (MPV)', x: 430, y: 240 },
+        { id: 'n_part_04465', type: 'Komponen', label: 'Kampas Rem Depan', sub: '04465-BZ010', kode_part: '04465-BZ010', harga: 'Rp 485.000', pagerank: 0.842, komunitas: 'Cluster #04 (Braking)', x: 590, y: 280 },
+        { id: 'n_part_akebono', type: 'Komponen', label: 'Akebono Pad', sub: 'AN-804WK', kode_part: 'AN-804WK', harga: 'Rp 365.000', pagerank: 0.715, komunitas: 'Cluster #04 (Braking)', x: 420, y: 390 },
+        { id: 'n_part_oil', type: 'Komponen', label: 'Filter Oli Mesin', sub: '90915-YZZD2', kode_part: '90915-YZZD2', harga: 'Rp 85.000', pagerank: 0.790, komunitas: 'Cluster #05 (Engine)', x: 710, y: 190 },
+        { id: 'n_kat_rem', type: 'Kategori', label: 'Sistem Pengereman', kode_part: 'CAT-BRK-01', harga: '-', pagerank: 0.688, komunitas: 'Cluster #04 (Braking)', x: 690, y: 410 },
+        { id: 'n_sup_akebono', type: 'Pemasok', label: 'PT Akebono Brake Astra', kode_part: 'SUP-AKB-JKT', harga: '-', pagerank: 0.810, komunitas: 'Cluster #04 (Braking)', x: 220, y: 390 },
+        { id: 'n_bengkel_a2k', type: 'Bengkel', label: 'Auto2000 Sudirman', kode_part: 'BKL-A2K-09', harga: '-', pagerank: 0.604, komunitas: 'Cluster #03 (Service)', x: 110, y: 270 }
+      ];
+
+      const EDGES = [
+        { from: 'n_astra', to: 'n_toyota', label: 'MEMILIKI_MEREK' },
+        { from: 'n_toyota', to: 'n_avanza', label: 'MEMPRODUKSI' },
+        { from: 'n_toyota', to: 'n_veloz', label: 'MEMPRODUKSI' },
+        { from: 'n_avanza', to: 'n_var_g', label: 'MEMILIKI_VARIAN' },
+        { from: 'n_veloz', to: 'n_var_q', label: 'MEMILIKI_VARIAN' },
+        { from: 'n_var_g', to: 'n_part_04465', label: 'MEMAKAI_KOMPONEN' },
+        { from: 'n_var_g', to: 'n_part_oil', label: 'MEMAKAI_KOMPONEN' },
+        { from: 'n_var_q', to: 'n_part_04465', label: 'MEMAKAI_KOMPONEN' },
+        { from: 'n_part_04465', to: 'n_part_akebono', label: 'KOMPATIBEL_DENGAN', highlight: true },
+        { from: 'n_part_04465', to: 'n_kat_rem', label: 'TERMASUK_DALAM' },
+        { from: 'n_part_akebono', to: 'n_kat_rem', label: 'TERMASUK_DALAM' },
+        { from: 'n_part_04465', to: 'n_sup_akebono', label: 'DIPASOK_OLEH' },
+        { from: 'n_sup_akebono', to: 'n_bengkel_a2k', label: 'DISTRIBUSI_KE' }
+      ];
+
+      let activeFilters = new Set(Object.keys(TYPE_COLORS));
+      let selectedNodeId = 'n_part_04465';
+      let showEdgeLabels = true;
+      let showGdsMetrics = false;
+      let zoomScale = 1;
+      let panX = 0;
+      let panY = 0;
+
+      const edgesGroup = document.getElementById('kg-edges');
+      const edgeLabelsGroup = document.getElementById('kg-edge-labels');
+      const nodesGroup = document.getElementById('kg-nodes');
+      const viewportGroup = document.getElementById('kg-viewport');
+
+      function getNodeById(id) {
+        return NODES.find(n => n.id === id);
+      }
+
+      function renderGraph() {
+        const isDark = document.documentElement.classList.contains('dark');
+        const labelTextColor = isDark ? '#E2E8F0' : '#0F172A';
+        const subTextColor = isDark ? '#94A3B8' : '#475569';
+        const edgeBgFill = isDark ? '#0F172A' : '#FFFFFF';
+        const edgeStroke = isDark ? '#475569' : '#CBD5E1';
+
+        edgesGroup.innerHTML = '';
+        edgeLabelsGroup.innerHTML = '';
+        nodesGroup.innerHTML = '';
+
+        let visibleCount = 0;
+        let visibleEdges = 0;
+
+        EDGES.forEach(edge => {
+          const src = getNodeById(edge.from);
+          const dst = getNodeById(edge.to);
+          if (!src || !dst) return;
+          const visible = activeFilters.has(src.type) && activeFilters.has(dst.type);
+          if (!visible) return;
+          visibleEdges++;
+
+          const isConnectedToSelected = src.id === selectedNodeId || dst.id === selectedNodeId;
+          const strokeColor = edge.highlight ? '#DC2626' : (isConnectedToSelected ? '#2563EB' : edgeStroke);
+          const marker = edge.highlight ? 'url(#arrow-crimson)' : (isConnectedToSelected ? 'url(#arrow-active)' : 'url(#arrow-default)');
+
+          const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+          line.setAttribute('x1', src.x);
+          line.setAttribute('y1', src.y);
+          line.setAttribute('x2', dst.x);
+          line.setAttribute('y2', dst.y);
+          line.setAttribute('stroke', strokeColor);
+          line.setAttribute('stroke-width', isConnectedToSelected || edge.highlight ? '2' : '1.5');
+          if (edge.highlight) line.setAttribute('stroke-dasharray', '5,3');
+          line.setAttribute('marker-end', marker);
+          edgesGroup.appendChild(line);
+
+          if (showEdgeLabels) {
+            const mx = (src.x + dst.x) / 2;
+            const my = (src.y + dst.y) / 2;
+            const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+            const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+            const textW = edge.label.length * 5.6 + 10;
+            rect.setAttribute('x', mx - textW / 2);
+            rect.setAttribute('y', my - 8);
+            rect.setAttribute('width', textW);
+            rect.setAttribute('height', 16);
+            rect.setAttribute('rx', 4);
+            rect.setAttribute('fill', edgeBgFill);
+            rect.setAttribute('stroke', edgeStroke);
+            rect.setAttribute('stroke-width', '0.75');
+
+            const txt = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+            txt.setAttribute('x', mx);
+            txt.setAttribute('y', my + 3);
+            txt.setAttribute('text-anchor', 'middle');
+            txt.setAttribute('font-family', '"JetBrains Mono", monospace');
+            txt.setAttribute('font-size', '8.5');
+            txt.setAttribute('fill', isConnectedToSelected ? '#2563EB' : subTextColor);
+            txt.textContent = edge.label;
+
+            g.appendChild(rect);
+            g.appendChild(txt);
+            edgeLabelsGroup.appendChild(g);
+          }
+        });
+
+        NODES.forEach(node => {
+          if (!activeFilters.has(node.type)) return;
+          visibleCount++;
+          const color = TYPE_COLORS[node.type] || '#2563EB';
+          const isSelected = node.id === selectedNodeId;
+          const baseRadius = showGdsMetrics ? Math.round(14 + node.pagerank * 12) : 18;
+
+          const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+          g.setAttribute('class', 'graph-node');
+          g.setAttribute('data-node-id', node.id);
+
+          // GDS Community Ring or Selection Halo
+          const halo = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          halo.setAttribute('class', 'node-halo');
+          halo.setAttribute('cx', node.x);
+          halo.setAttribute('cy', node.y);
+          halo.setAttribute('r', baseRadius + 8);
+          halo.setAttribute('fill', color);
+          halo.setAttribute('opacity', isSelected ? '0.28' : (showGdsMetrics ? '0.16' : '0'));
+          g.appendChild(halo);
+
+          if (isSelected) {
+            const ring = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+            ring.setAttribute('cx', node.x);
+            ring.setAttribute('cy', node.y);
+            ring.setAttribute('r', baseRadius + 4);
+            ring.setAttribute('fill', 'none');
+            ring.setAttribute('stroke', '#2563EB');
+            ring.setAttribute('stroke-width', '2');
+            g.appendChild(ring);
+          }
+
+          const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          circle.setAttribute('cx', node.x);
+          circle.setAttribute('cy', node.y);
+          circle.setAttribute('r', baseRadius);
+          circle.setAttribute('fill', color);
+          circle.setAttribute('stroke', isDark ? '#0F172A' : '#FFFFFF');
+          circle.setAttribute('stroke-width', '2.5');
+          g.appendChild(circle);
+
+          // Short type initial inside node
+          const innerTxt = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+          innerTxt.setAttribute('x', node.x);
+          innerTxt.setAttribute('y', node.y + 4);
+          innerTxt.setAttribute('text-anchor', 'middle');
+          innerTxt.setAttribute('font-family', '"Plus Jakarta Sans", sans-serif');
+          innerTxt.setAttribute('font-size', '11');
+          innerTxt.setAttribute('font-weight', '700');
+          innerTxt.setAttribute('fill', '#FFFFFF');
+          innerTxt.textContent = showGdsMetrics ? node.pagerank.toFixed(2) : node.type.slice(0, 2).toUpperCase();
+          g.appendChild(innerTxt);
+
+          // Node label below
+          const label = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+          label.setAttribute('x', node.x);
+          label.setAttribute('y', node.y + baseRadius + 14);
+          label.setAttribute('text-anchor', 'middle');
+          label.setAttribute('font-family', '"Inter", sans-serif');
+          label.setAttribute('font-size', '11');
+          label.setAttribute('font-weight', isSelected ? '700' : '600');
+          label.setAttribute('fill', labelTextColor);
+          label.textContent = node.label;
+          g.appendChild(label);
+
+          if (node.sub) {
+            const sub = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+            sub.setAttribute('x', node.x);
+            sub.setAttribute('y', node.y + baseRadius + 26);
+            sub.setAttribute('text-anchor', 'middle');
+            sub.setAttribute('font-family', '"JetBrains Mono", monospace');
+            sub.setAttribute('font-size', '9.5');
+            sub.setAttribute('fill', subTextColor);
+            sub.textContent = node.sub;
+            g.appendChild(sub);
+          }
+
+          g.addEventListener('click', () => {
+            selectNode(node.id);
+          });
+
+          nodesGroup.appendChild(g);
+        });
+
+        document.getElementById('graph-stats-pill').textContent = `${visibleCount} Node · ${visibleEdges} Relasi`;
+      }
+
+      function selectNode(id) {
+        selectedNodeId = id;
+        const node = getNodeById(id);
+        if (!node) return;
+        document.getElementById('inspector-dot').style.backgroundColor = TYPE_COLORS[node.type] || '#2563EB';
+        document.getElementById('inspector-type').textContent = node.type;
+        document.getElementById('insp-id').textContent = node.id;
+        document.getElementById('insp-kode').textContent = node.kode_part;
+        document.getElementById('insp-nama').textContent = node.label;
+        document.getElementById('insp-harga').textContent = node.harga;
+        document.getElementById('insp-pagerank').textContent = node.pagerank.toFixed(3);
+        document.getElementById('insp-komunitas').textContent = node.komunitas;
+        renderGraph();
+      }
+
+      function updateTransform() {
+        viewportGroup.setAttribute('transform', `translate(${panX}, ${panY}) scale(${zoomScale})`);
+      }
+
+      // Filter pills interaction
+      document.querySelectorAll('.filter-pill').forEach(pill => {
+        pill.addEventListener('click', () => {
+          const type = pill.getAttribute('data-filter-type');
+          const isActive = activeFilters.has(type);
+          if (isActive && activeFilters.size > 1) {
+            activeFilters.delete(type);
+            pill.setAttribute('aria-pressed', 'false');
+            pill.classList.remove('border-light-primary', 'dark:border-dark-primary', 'bg-light-primary-container', 'dark:bg-dark-primary-container', 'text-light-on-primary-container', 'dark:text-dark-on-primary-container');
+            pill.classList.add('border-light-outline-variant', 'dark:border-dark-outline-variant', 'bg-light-surface', 'dark:bg-dark-surface', 'text-light-on-surface-variant', 'dark:text-dark-on-surface-variant');
+          } else {
+            activeFilters.add(type);
+            pill.setAttribute('aria-pressed', 'true');
+            pill.classList.add('border-light-primary', 'dark:border-dark-primary', 'bg-light-primary-container', 'dark:bg-dark-primary-container', 'text-light-on-primary-container', 'dark:text-dark-on-primary-container');
+            pill.classList.remove('border-light-outline-variant', 'dark:border-dark-outline-variant', 'bg-light-surface', 'dark:bg-dark-surface', 'text-light-on-surface-variant', 'dark:text-dark-on-surface-variant');
+          }
+          renderGraph();
+        });
+      });
+
+      // Graph Controls
+      document.getElementById('btn-zoom-in').addEventListener('click', () => {
+        zoomScale = Math.min(1.6, zoomScale + 0.15);
+        updateTransform();
+      });
+      document.getElementById('btn-zoom-out').addEventListener('click', () => {
+        zoomScale = Math.max(0.65, zoomScale - 0.15);
+        updateTransform();
+      });
+      document.getElementById('btn-fit-screen').addEventListener('click', () => {
+        zoomScale = 1;
+        panX = 0;
+        panY = 0;
+        updateTransform();
+      });
+      document.getElementById('btn-toggle-edges').addEventListener('click', (e) => {
+        showEdgeLabels = !showEdgeLabels;
+        const btn = e.currentTarget;
+        btn.setAttribute('aria-pressed', String(showEdgeLabels));
+        btn.classList.toggle('bg-light-primary-container', showEdgeLabels);
+        btn.classList.toggle('dark:bg-dark-primary-container', showEdgeLabels);
+        btn.classList.toggle('text-light-on-primary-container', showEdgeLabels);
+        btn.classList.toggle('dark:text-dark-on-primary-container', showEdgeLabels);
+        renderGraph();
+      });
+      document.getElementById('btn-toggle-gds').addEventListener('click', (e) => {
+        showGdsMetrics = !showGdsMetrics;
+        const btn = e.currentTarget;
+        btn.setAttribute('aria-pressed', String(showGdsMetrics));
+        btn.classList.toggle('bg-light-secondary-container', showGdsMetrics);
+        btn.classList.toggle('dark:bg-dark-secondary-container', showGdsMetrics);
+        btn.classList.toggle('text-light-on-secondary-container', showGdsMetrics);
+        btn.classList.toggle('dark:text-dark-on-secondary-container', showGdsMetrics);
+        renderGraph();
+      });
+
+      // Theme Toggle
+      document.getElementById('btn-theme-toggle').addEventListener('click', () => {
+        const html = document.documentElement;
+        const isDark = html.classList.toggle('dark');
+        document.getElementById('theme-icon').textContent = isDark ? 'light_mode' : 'dark_mode';
+        renderGraph();
+      });
+
+      // Schema Modal
+      const schemaModal = document.getElementById('schema-modal');
+      document.getElementById('btn-open-schema').addEventListener('click', () => {
+        schemaModal.classList.remove('hidden');
+      });
+      document.getElementById('btn-close-schema').addEventListener('click', () => {
+        schemaModal.classList.add('hidden');
+      });
+      schemaModal.addEventListener('click', (e) => {
+        if (e.target === schemaModal) schemaModal.classList.add('hidden');
+      });
+
+      // Chat Interactions
+      const chatThread = document.getElementById('chat-thread');
+      const chatMessages = document.getElementById('chat-messages');
+      const chatInput = document.getElementById('chat-input');
+
+      const SAMPLE_RESPONSES = {
+        'Pemasok utama komponen mesin Toyota di Jakarta': {
+          focusNode: 'n_sup_akebono',
+          answer: 'Pemasok tier-1 utama untuk komponen Toyota di area Jakarta adalah <strong>PT Akebono Brake Astra</strong> (Cluster #04, PageRank 0.810) dan jaringan distribusi <strong>Auto2000 Sudirman</strong> dengan SLA pengiriman 24 jam.',
+          cypher: 'MATCH (p:Pemasok)-[:DISTRIBUSI_KE]->(b:Bengkel)\nWHERE p.kota = "Jakarta"\nRETURN p.nama, p.pagerank, b.nama;'
+        },
+        'Analisis PageRank komponen paling kritis': {
+          focusNode: 'n_part_04465',
+          answer: 'Berdasarkan algoritma <strong>GDS PageRank</strong>, 2 komponen paling sentral dalam graf rantai pasok adalah:<br>• <strong>Kampas Rem Depan</strong> (<span class="font-mono text-mono-sm">04465-BZ010</span>) — PageRank <span class="font-mono text-mono-sm">0.842</span><br>• <strong>Filter Oli Mesin</strong> (<span class="font-mono text-mono-sm">90915-YZZD2</span>) — PageRank <span class="font-mono text-mono-sm">0.790</span>',
+          cypher: 'CALL gds.pageRank.stream("astraPartsGraph")\nYIELD nodeId, score\nRETURN gds.util.asNode(nodeId).nama AS komponen, score\nORDER BY score DESC LIMIT 5;'
+        }
+      };
+
+      function appendExchange(question) {
+        const userDiv = document.createElement('div');
+        userDiv.className = 'flex justify-end';
+        userDiv.innerHTML = `<div class="max-w-[85%] rounded-md bg-light-primary dark:bg-dark-primary-container text-light-on-primary dark:text-dark-on-primary-container px-lg py-md shadow-sm"><p class="font-body text-body-md">${question}</p></div>`;
+        chatThread.appendChild(userDiv);
+
+        const data = SAMPLE_RESPONSES[question] || {
+          focusNode: 'n_part_04465',
+          answer: `Penelusuran GraphRAG untuk <strong>"${question}"</strong> menemukan keterkaitan langsung dengan komponen <span class="font-mono text-mono-sm">04465-BZ010</span> (Rp 485.000) dan alternatif <span class="font-mono text-mono-sm">AN-804WK</span> (Rp 365.000) pada subgraf Astra/Toyota.`,
+          cypher: 'MATCH path = (m:Merek {nama:"Toyota"})-[*1..3]->(k:Komponen)\nRETURN path LIMIT 10;'
+        };
+
+        selectNode(data.focusNode);
+        const graphCypherCode = document.getElementById('graph-cypher-code');
+        if (graphCypherCode) {
+          graphCypherCode.textContent = data.cypher;
+        }
+
+        const aiArticle = document.createElement('article');
+        aiArticle.className = 'rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface p-lg space-y-md';
+        aiArticle.innerHTML = `
+          <header class="flex items-center justify-between gap-sm">
+            <div class="flex items-center gap-sm">
+              <span class="material-symbols-outlined text-[18px] text-light-secondary dark:text-dark-secondary" aria-hidden="true">hub</span>
+              <span class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface">AstraParts GraphRAG</span>
+            </div>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">GDS Verified</span>
+          </header>
+          <p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">${data.answer}</p>
+          <details class="group rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container overflow-hidden">
+            <summary class="flex items-center justify-between gap-sm px-md py-sm cursor-pointer select-none list-none hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high">
+              <span class="flex items-center gap-xs">
+                <span class="material-symbols-outlined text-[16px] text-light-primary dark:text-dark-primary" aria-hidden="true">terminal</span>
+                <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Cypher Query &amp; GDS Evidence</span>
+              </span>
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant dark:text-dark-on-surface-variant transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="px-md py-sm border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface-container-lowest">
+              <pre class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface overflow-x-auto">${data.cypher}</pre>
+            </div>
+          </details>
+        `;
+        chatThread.appendChild(aiArticle);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+      }
+
+      document.querySelectorAll('.sample-prompt-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          const prompt = chip.getAttribute('data-prompt');
+          if (prompt) appendExchange(prompt);
+        });
+      });
+
+      document.getElementById('chat-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const val = chatInput.value.trim();
+        if (!val) return;
+        chatInput.value = '';
+        appendExchange(val);
+      });
+
+      document.getElementById('btn-reset-chat').addEventListener('click', () => {
+        chatThread.innerHTML = '';
+        chatMessages.scrollTop = 0;
+        const graphCypherCode = document.getElementById('graph-cypher-code');
+        if (graphCypherCode) {
+          graphCypherCode.textContent = 'MATCH (n)-[r]->(m) RETURN n, r, m LIMIT 25;';
+        }
+      });
+
+      const copyBtn = document.getElementById('btn-copy-cypher');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', () => {
+          const code = document.getElementById('graph-cypher-code')?.textContent || '';
+          if (navigator.clipboard && code) {
+            navigator.clipboard.writeText(code).catch(() => {});
+          }
+          const lbl = document.getElementById('copy-cypher-label');
+          if (lbl) {
+            lbl.textContent = 'Tersalin';
+            setTimeout(() => { lbl.textContent = 'Salin'; }, 1500);
+          }
+        });
+      }
+
+      // Initial render
+      renderGraph();
+    })();
+  </script>
+
+
+</body></html>

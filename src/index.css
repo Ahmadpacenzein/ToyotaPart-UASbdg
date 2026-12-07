@@ -1,0 +1,212 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-brand-crimson: #DC2626;
+  --color-brand-cobalt: #2563EB;
+  --color-node-perusahaan: #1E293B;
+  --color-node-merek: #DC2626;
+  --color-node-model: #2563EB;
+  --color-node-varian: #0891B2;
+  --color-node-komponen: #EA580C;
+  --color-node-kategori: #7C3AED;
+  --color-node-pemasok: #059669;
+  --color-node-bengkel: #D97706;
+  --color-success: #059669;
+  --color-warning: #D97706;
+
+  --color-light-primary: #2563EB;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #EFF6FF;
+  --color-light-on-primary-container: #1E40AF;
+  --color-light-secondary: #DC2626;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #FEF2F2;
+  --color-light-on-secondary-container: #991B1B;
+  --color-light-tertiary: #0891B2;
+  --color-light-on-tertiary: #1E1E1E;
+  --color-light-error: #DC2626;
+  --color-light-on-error: #FFFFFF;
+  --color-light-background: #F8FAFC;
+  --color-light-on-background: #0F172A;
+  --color-light-surface: #FFFFFF;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #F8FAFC;
+  --color-light-surface-container: #F1F5F9;
+  --color-light-surface-container-high: #E2E8F0;
+  --color-light-on-surface: #0F172A;
+  --color-light-on-surface-variant: #475569;
+  --color-light-outline: #64748B;
+  --color-light-outline-variant: #E2E8F0;
+
+  --color-dark-primary: #60A5FA;
+  --color-dark-on-primary: #0F172A;
+  --color-dark-primary-container: #1E3A8A;
+  --color-dark-on-primary-container: #DBEAFE;
+  --color-dark-secondary: #F87171;
+  --color-dark-on-secondary: #450A0A;
+  --color-dark-secondary-container: #7F1D1D;
+  --color-dark-on-secondary-container: #FEE2E2;
+  --color-dark-tertiary: #22D3EE;
+  --color-dark-on-tertiary: #083344;
+  --color-dark-error: #F87171;
+  --color-dark-on-error: #450A0A;
+  --color-dark-background: #0B1120;
+  --color-dark-on-background: #F8FAFC;
+  --color-dark-surface: #0F172A;
+  --color-dark-surface-container-lowest: #090E1A;
+  --color-dark-surface-container-low: #0F172A;
+  --color-dark-surface-container: #1E293B;
+  --color-dark-surface-container-high: #334155;
+  --color-dark-on-surface: #F8FAFC;
+  --color-dark-on-surface-variant: #94A3B8;
+  --color-dark-outline: #64748B;
+  --color-dark-outline-variant: #334155;
+
+  --font-headline: "Plus Jakarta Sans", sans-serif;
+  --font-title: "Plus Jakarta Sans", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-label: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+.dot-grid-light {
+  background-color: #F8FAFC;
+  background-image: radial-gradient(#CBD5E1 1.25px, transparent 1.25px);
+  background-size: 20px 20px;
+}
+
+.dark .dot-grid-light {
+  background-color: #0B1120;
+  background-image: radial-gradient(#334155 1.25px, transparent 1.25px);
+  background-size: 20px 20px;
+}
+
+.graph-node {
+  cursor: pointer;
+  transition: opacity 150ms ease-out;
+}
+
+.graph-node:hover .node-halo {
+  opacity: 0.35;
+}
+
+.chat-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.chat-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.chat-scroll::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 9999px;
+}
+
+.dark .chat-scroll::-webkit-scrollbar-thumb {
+  background: #334155;
+}
+
+/* Custom typography helper classes matching the design tokens */
+.text-headline-md {
+  font-size: 18px;
+  line-height: 26px;
+  letter-spacing: -0.2px;
+  font-weight: 700;
+}
+
+.text-title-md {
+  font-size: 15px;
+  line-height: 22px;
+  letter-spacing: -0.1px;
+  font-weight: 600;
+}
+
+.text-title-sm {
+  font-size: 13px;
+  line-height: 18px;
+  letter-spacing: 0px;
+  font-weight: 600;
+}
+
+.text-body-md {
+  font-size: 14px;
+  line-height: 21px;
+  letter-spacing: 0px;
+  font-weight: 400;
+}
+
+.text-body-sm {
+  font-size: 13px;
+  line-height: 19px;
+  letter-spacing: 0px;
+  font-weight: 400;
+}
+
+.text-label-lg {
+  font-size: 13px;
+  line-height: 18px;
+  letter-spacing: 0px;
+  font-weight: 600;
+}
+
+.text-label-md {
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.1px;
+  font-weight: 500;
+}
+
+.text-label-sm {
+  font-size: 11px;
+  line-height: 14px;
+  letter-spacing: 0.2px;
+  font-weight: 600;
+}
+
+.text-mono-sm {
+  font-size: 11px;
+  line-height: 16px;
+  letter-spacing: 0px;
+  font-weight: 500;
+}
+
+@keyframes graphEdgeFlow {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+
+@keyframes graphNodePulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+  50% {
+    transform: scale(1.16);
+    opacity: 0.25;
+  }
+}
+
+.graph-edge-flow {
+  animation: graphEdgeFlow 0.9s linear infinite;
+}
+
+.graph-node-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: graphNodePulse 1.6s ease-in-out infinite;
+}
